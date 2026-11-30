@@ -143,21 +143,21 @@ function BeamlineStatus() {
                   ) : spearMessages === null ? (
                     "Loading SPEAR messages..."
                   ) : (
-                    <p className="beamline-spear-line">
-                      <span className="beamline-spear-current-time">
+                    <>
+                      <p className="beamline-spear-current-time">
                         <span className="beamline-spear-time-label">TIME:</span>
-			  {/*<time>{spearTime}</time>*/}
-                      </span>
+                        <time>{spearTime}</time>
+                      </p>
                       {visibleSpearMessages.map((message, index) => (
-                        <span
+                        <p
                           className="beamline-spear-message"
                           key={`${message.activationDate}-${index}`}
                         >
                           <time>{message.activationDate}</time>
                           <span>{message.message}</span>
-                        </span>
+                        </p>
                       ))}
-                    </p>
+                    </>
                   )}
                 </div>
               </td>

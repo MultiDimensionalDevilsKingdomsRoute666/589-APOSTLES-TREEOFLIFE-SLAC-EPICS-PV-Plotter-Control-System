@@ -145,7 +145,7 @@ function BeamlineStatus() {
                   ) : (
                     <>
                       <p className="beamline-spear-current-time">
-                        <span>TIME:</span>
+                        <span className="beamline-spear-time-label">TIME:</span>
                         <time>{spearTime}</time>
                       </p>
                       {visibleSpearMessages.map((message, index) => (

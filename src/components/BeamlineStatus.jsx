@@ -48,7 +48,6 @@ function BeamlineLight({ pvName }) {
 
 function BeamlineStatus() {
   const [spearMessages, setSpearMessages] = useState(null);
-  const [spearTime, setSpearTime] = useState("");
   const [spearMessageError, setSpearMessageError] = useState("");
 
   useEffect(() => {
@@ -79,13 +78,12 @@ function BeamlineStatus() {
         }
 
         const data = await response.json();
-        if (!Array.isArray(data.messages) || typeof data.TIME !== "string") {
+        if (!Array.isArray(data.messages)) {
           throw new Error("The server returned an invalid SPEAR message list");
         }
 
         if (active) {
           setSpearMessages(data.messages);
-          setSpearTime(data.TIME);
           setSpearMessageError("");
         }
       } catch (error) {
@@ -143,21 +141,16 @@ function BeamlineStatus() {
                   ) : spearMessages === null ? (
                     "Loading SPEAR messages..."
                   ) : (
-                    <>
-                      <p className="beamline-spear-current-time">
-                        <span className="beamline-spear-time-label">TIME:</span>
-                        <time>{spearTime}</time>
+                    visibleSpearMessages.map((message, index) => (
+                      <p
+                        className="beamline-spear-message"
+                        key={`${message.activationDate}-${index}`}
+                      >
+                        <span className="beamline-spear-time-label">TIME</span>
+                        <time>{message.activationDate}</time>
+                        <span>{message.message}</span>
                       </p>
-                      {visibleSpearMessages.map((message, index) => (
-                        <p
-                          className="beamline-spear-message"
-                          key={`${message.activationDate}-${index}`}
-                        >
-                          <time>{message.activationDate}</time>
-                          <span>{message.message}</span>
-                        </p>
-                      ))}
-                    </>
+                    ))
                   )}
                 </div>
               </td>

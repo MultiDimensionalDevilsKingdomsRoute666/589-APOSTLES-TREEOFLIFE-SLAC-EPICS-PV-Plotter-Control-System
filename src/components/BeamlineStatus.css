@@ -51,29 +51,23 @@
   color: rgb(255, 87, 51);
 }
 
-.beamline-spear-current-time,
 .beamline-spear-message {
   display: flex;
   align-items: baseline;
-  flex-wrap: wrap;
+  flex-wrap: nowrap;
   gap: 0.25rem 0.5rem;
-  font-size: 1.5rem;
+  font-size: 1rem;
   color: rgb(255, 87, 51);
+  white-space: nowrap;
 }
 
-.beamline-spear-message + .beamline-spear-message {
-  margin-top: 0.25rem;
-  font-size: 2.5rem;
-}
-
-.beamline-spear-current-time time,
 .beamline-spear-message time {
   flex: 0 0 auto;
   color: rgb(255, 87, 51);
 }
 
 .beamline-spear-time-label {
-  font-size: 1rem;
+  flex: 0 0 auto;
 }
 
 .beamline-light {

@@ -133,7 +133,7 @@ test("adds multiple PVs to one plot", async ({ page }) => {
   await expect(sidebar).toContainText("TEST:PV:02");
 });
 
-test("shows and wraps SPEAR operator messages below the beamline status table", async ({ page }) => {
+test("shows SPEAR operator messages on one line below the beamline status table", async ({ page }) => {
   await page.setViewportSize({ width: 640, height: 800 });
   await page.route(/\/api\/spear-messages/, (route) =>
     route.fulfill({
@@ -155,18 +155,17 @@ test("shows and wraps SPEAR operator messages below the beamline status table", 
   await page.getByRole("button", { name: "Show", exact: true }).click();
 
   const message = page.locator(".beamline-spear-messages");
-  await expect(message).toContainText("TIME:");
-  await expect(message).toContainText("23-Nov-2026 15:32:43");
+  await expect(message).toContainText("TIME");
+  await expect(message).not.toContainText("23-Nov-2026 15:32:43");
   await expect(message).toContainText("Nov 23, 2026");
   await expect(message).toContainText(
     "Beam current stable while operators prepare the next injection cycle; please monitor beamline conditions before proceeding.",
   );
-  await expect(
-    page.locator(".beamline-spear-message-row td"),
-  ).toHaveCSS("overflow-wrap", "anywhere");
-  await expect(
-    page.locator(".beamline-spear-current-time time"),
-  ).toHaveCSS("color", "rgb(255, 87, 51)");
+  await expect(page.locator(".beamline-spear-message")).toHaveCSS(
+    "white-space",
+    "nowrap",
+  );
+  await expect(page.locator(".beamline-spear-current-time")).toHaveCount(0);
   await expect(
     page.locator(".beamline-spear-message time"),
   ).toHaveCSS("color", "rgb(255, 87, 51)");
@@ -174,7 +173,7 @@ test("shows and wraps SPEAR operator messages below the beamline status table", 
     page.locator(".beamline-spear-time-label"),
   ).toHaveCSS("font-size", "16px");
   await expect(
-    page.locator(".beamline-spear-current-time"),
+    page.locator(".beamline-spear-message"),
   ).toHaveCSS("align-items", "baseline");
 
   await expect(

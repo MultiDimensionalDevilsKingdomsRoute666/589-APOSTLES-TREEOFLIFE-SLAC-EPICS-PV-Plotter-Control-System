@@ -7,6 +7,15 @@ export function ionChamberGasPressurePV(pvName) {
   const beamline = parts[0].trim();
   if (!/^BL\d+$/i.test(beamline)) return null;
 
+  if (
+    beamline.toUpperCase() === "BL102" &&
+    (parts.length !== 4 ||
+      parts[1].trim().toUpperCase() !== "SCAN" ||
+      parts[2].trim().toUpperCase() !== "FPGA2")
+  ) {
+    return null;
+  }
+
   const lastPart = parts[parts.length - 1].trim();
   const recordField = lastPart.split(".")[0];
   const match = /^ADC([123])$/i.exec(recordField);

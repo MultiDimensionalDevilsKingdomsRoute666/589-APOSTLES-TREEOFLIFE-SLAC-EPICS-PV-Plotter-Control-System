@@ -6,6 +6,7 @@ export function ionChamberGasPressurePV(pvName) {
 
   const beamline = parts[0].trim();
   if (!/^BL\d+$/i.test(beamline)) return null;
+  if (beamline.toUpperCase() === "BL43") return null;
 
   if (
     beamline.toUpperCase() === "BL102" &&

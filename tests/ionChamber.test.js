@@ -17,6 +17,11 @@ test("keeps the ADC-to-ion-chamber mapping for other beamlines", () => {
   );
 });
 
+test("does not map gas pressure PVs for BL43", () => {
+  assert.equal(ionChamberGasPressurePV("BL43:FPGA1:ADC1"), null);
+  assert.equal(ionChamberGasPressurePV("bl43:SCAN:FPGA2:ADC2"), null);
+});
+
 test("maps only BL102 FPGA2 scan ADC1-3 PVs to gas pressure", () => {
   for (const adc of [1, 2, 3]) {
     assert.equal(

@@ -32,7 +32,7 @@
     "react-grid-layout": "^1.5.3",
     "react-router-dom": "^7.18.4",
     "uplot": "^1.6.32",
-    "ws": "^8.16.0",
+    "ws": "^8.23.0",
     "zustand": "^4.5.7"
   },
   "devDependencies": {
